@@ -14,6 +14,7 @@ import QuizPrompt from "./QuizPrompt";
 import SeasonEffects from "./SeasonEffects";
 import CompareBar from "./CompareBar";
 import BrokenImageHider from "./BrokenImageHider";
+import { YouTubeFloat } from "./YouTube";
 import { AccountProvider } from "@/lib/account-context";
 
 // Shop data, cart, header, footer and pop-ups shared by every shop page.
@@ -38,6 +39,7 @@ export default function ShopShell({
           <Footer socialLinks={socialLinks} />
           <CartToast />
           <BackToTop />
+          <YouTubeFloat />
           <ReferralCatcher />
           <SpinWheel />
           <QuizPrompt />

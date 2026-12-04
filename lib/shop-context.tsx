@@ -18,6 +18,8 @@ export type ShopData = {
   sizeOptions: SizeOption[];
   ratings: Record<string, Rating>;
   reviewsEnabled: boolean;
+  // The YouTube channel link ("" if none is set).
+  youtubeUrl: string;
   signInEnabled: boolean;
   holiday: HolidayMode;
   season: Season;

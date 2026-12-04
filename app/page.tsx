@@ -5,6 +5,7 @@ import HomeCarousel from "@/components/HomeCarousel";
 import HomeRows from "@/components/HomeRows";
 import Reviews from "@/components/Reviews";
 import About from "@/components/About";
+import { YouTubeSection } from "@/components/YouTube";
 import FaqSection from "@/components/FaqSection";
 
 // Always read the latest store data so admin edits show up without a
@@ -23,6 +24,7 @@ export default async function Home() {
       <HomeCarousel heroImage={config.heroImage} text={config.homeText} banner={config.banner} />
       <HomeRows toyOfWeek={config.toyOfWeek} />
       {shop.reviewsEnabled && <Reviews reviews={reviews} />}
+      <YouTubeSection />
       <About text={config.homeText} />
       <FaqSection faqs={config.faqs} />
     </ShopShell>

@@ -7,6 +7,7 @@ import { useWishlist } from "@/lib/local-lists";
 import { useShop } from "@/lib/shop-context";
 import { useAccount } from "@/lib/account-context";
 import SearchBar from "./SearchBar";
+import { YouTubeMenuLink } from "./YouTube";
 
 // The main places to go, shown as big labelled buttons.
 const MAIN_LINKS = [
@@ -125,6 +126,7 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <YouTubeMenuLink />
           <span className="mx-1 h-6 w-px shrink-0 bg-ink/15" aria-hidden="true" />
           {shownCategories
             .filter((category) => category.value !== "custom")

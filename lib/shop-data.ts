@@ -23,6 +23,7 @@ export const loadShopData = cache(async () => {
       sizeOptions: config.sizeOptions,
       ratings: ratingsByProduct(reviews),
       reviewsEnabled,
+      youtubeUrl: /^https?:\/\//.test(config.socialLinks.youtube) ? config.socialLinks.youtube : "",
       signInEnabled: signInConfigured(),
       holiday: config.holiday,
       season: activeSeason(config.season),
