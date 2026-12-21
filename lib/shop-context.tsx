@@ -5,6 +5,7 @@ import type { Season } from "./season";
 import {
   SPECIAL_PRODUCT_IDS,
   type CategoryDef,
+  type Faq,
   type HolidayMode,
   type Product,
   type Rating,
@@ -20,6 +21,8 @@ export type ShopData = {
   reviewsEnabled: boolean;
   // The YouTube channel link ("" if none is set).
   youtubeUrl: string;
+  // FAQs, so Toyz Bot can answer them.
+  faqs: Faq[];
   signInEnabled: boolean;
   holiday: HolidayMode;
   season: Season;

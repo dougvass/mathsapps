@@ -6,7 +6,7 @@ import { ShopDataProvider, type ShopData } from "@/lib/shop-context";
 import Header from "./Header";
 import Footer from "./Footer";
 import CartToast from "./CartToast";
-import BackToTop from "./BackToTop";
+import ToyzBot from "./ToyzBot";
 import ReferralCatcher from "./ReferralCatcher";
 import DealsStrip from "./DealsStrip";
 import SpinWheel from "./SpinWheel";
@@ -38,7 +38,7 @@ export default function ShopShell({
           <main className="page-bg min-h-[60vh]">{children}</main>
           <Footer socialLinks={socialLinks} />
           <CartToast />
-          <BackToTop />
+          <ToyzBot />
           <YouTubeFloat />
           <ReferralCatcher />
           <SpinWheel />
