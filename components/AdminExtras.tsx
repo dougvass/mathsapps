@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { AdminOrder, CategoryDef, HolidayMode, Product, ReviewSettings, ToyOfWeek } from "@/lib/product-types";
 import { SEASON_SETTINGS, type SeasonSetting } from "@/lib/season";
+import InfoButton from "@/components/InfoButton";
 
 const cardClass = "rounded-2xl bg-white p-5 shadow-sm";
 const inputClass = "rounded-lg border border-htz-navy/20 px-3 py-2 focus:border-htz-orange focus:outline-none";
@@ -72,7 +73,7 @@ export function SalesDashboard({ products }: { products: Product[] }) {
 
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">📊 Sales Dashboard</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">📊 Sales Dashboard<InfoButton text="How much has sold, best sellers and toys people are waiting on. Counts come from paid orders." /></h2>
       {error && <p className="mt-2 text-sm text-htz-pink">{error}</p>}
       {summary && (
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -120,7 +121,7 @@ export function HolidayEditor({ holiday, onChange }: { holiday: HolidayMode; onC
   return (
     <div className={`${cardClass} ${holiday.enabled ? "ring-2 ring-htz-orange" : ""}`}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-bold text-htz-navy">🏖️ Holiday Mode</h2>
+        <h2 className="font-display text-lg font-bold text-htz-navy">🏖️ Holiday Mode<InfoButton text="Shows a notice on every page while you're away. People can still order. Orders get posted when you're back." /></h2>
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -166,7 +167,7 @@ export function ToyOfWeekEditor({
 }) {
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">🌟 Toy of the Week</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">🌟 Toy of the Week<InfoButton text="Puts one toy in a special spot on the homepage with a short message about it." /></h2>
       <p className="text-sm text-htz-navy/60">A big spotlight on the homepage. Choose “None” to hide it.</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-[240px_1fr]">
         <select value={value.productId} onChange={(e) => onChange({ ...value, productId: e.target.value })} className={inputClass} aria-label="Toy of the week">
@@ -231,7 +232,7 @@ export function BulkPriceTool({
 
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">💸 Sale Prices</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">💸 Sale Prices<InfoButton text="Takes a % off a category or everything. The old price shows crossed out. End the sale to put prices back." /></h2>
       <p className="text-sm text-htz-navy/60">
         Lowers prices and shows the old price crossed out. End the sale to put them back.
       </p>
@@ -275,7 +276,7 @@ export function BulkPriceTool({
 export function SeasonEditor({ value, onChange }: { value: SeasonSetting; onChange: (value: SeasonSetting) => void }) {
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">🎄🎃 Christmas & Halloween decorations</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">🎄🎃 Christmas & Halloween decorations<InfoButton text="Snow or bats, a seasonal banner and festive colours. Automatic switches them on at the right time of year." /></h2>
       <p className="text-sm text-htz-navy/60">Snow or bats on the shop, a seasonal banner and festive colours.</p>
       <div className="mt-3 flex flex-col gap-2">
         {SEASON_SETTINGS.map((option) => (
@@ -299,7 +300,7 @@ export function ReviewSettingsEditor({ value, onChange }: { value: ReviewSetting
   return (
     <div className={`${cardClass} ${value.enabled ? "" : "ring-2 ring-htz-pink"}`}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-bold text-htz-navy">💬 Reviews &amp; comments</h2>
+        <h2 className="font-display text-lg font-bold text-htz-navy">💬 Reviews &amp; comments<InfoButton text="Turn reviews on or off for the whole shop, and add extra words that reviews aren't allowed to use. Swear words are already blocked." /></h2>
         <label className="flex items-center gap-2">
           <input
             type="checkbox"

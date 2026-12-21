@@ -37,6 +37,8 @@ import {
   RewardsMembers,
   SocialLinksEditor,
 } from "@/components/AdminSiteSections";
+import InfoButton from "@/components/InfoButton";
+import AdminHelper from "@/components/AdminHelper";
 
 export default function AdminPage() {
   const [status, setStatus] = useState<"checking" | "authed" | "unauthed">("checking");
@@ -335,11 +337,12 @@ export default function AdminPage() {
     return { response, data: await response.json().catch(() => ({})) };
   }
 
-  async function handleSave() {
+  // Saves `data` (normally what's on the page); returns whether it saved.
+  async function handleSave(data: typeof editable = editable): Promise<boolean> {
     setSaveState("saving");
     setSaveError(null);
 
-    let toSave = editable;
+    let toSave = data;
     let result = await putStore(toSave, version);
 
     // Something else saved since this page loaded (another tab or device, or a
@@ -348,7 +351,7 @@ export default function AdminPage() {
       const latest = await fetch("/api/admin/store", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
       if (latest) {
         const { version: latestVersion, ...theirs } = latest;
-        toSave = mergeEdits(JSON.parse(savedSnapshot), editable, theirs);
+        toSave = mergeEdits(JSON.parse(savedSnapshot), data, theirs);
         result = await putStore(toSave, latestVersion);
       }
     }
@@ -359,10 +362,11 @@ export default function AdminPage() {
       setSavedSnapshot(JSON.stringify(toSave));
       setSaveState("saved");
       setTimeout(() => setSaveState((state) => (state === "saved" ? "idle" : state)), 3000);
-    } else {
-      setSaveError(result.data.error ?? "Something went wrong while saving.");
-      setSaveState(result.data.conflict ? "conflict" : "error");
+      return true;
     }
+    setSaveError(result.data.error ?? "Something went wrong while saving.");
+    setSaveState(result.data.conflict ? "conflict" : "error");
+    return false;
   }
 
   async function handleChangePassword(event: React.FormEvent) {
@@ -494,6 +498,14 @@ export default function AdminPage() {
           </div>
         )}
         <AdminTabBar current={tab} onChange={setTab} />
+        <AdminHelper
+          shop={editable}
+          disabled={storageDown || saveState === "saving"}
+          onApply={async (next) => {
+            applyLoaded(next);
+            return handleSave(next);
+          }}
+        />
 
         <AdminTab id="orders" current={tab}>
         <SalesDashboard products={products} />
@@ -521,7 +533,7 @@ export default function AdminPage() {
           {/* Sale banner */}
           <div className="rounded-2xl bg-white p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-htz-navy">Sale Banner</h2>
+              <h2 className="font-display text-lg font-bold text-htz-navy">Sale Banner<InfoButton text="A big picture slide on the homepage for a sale or news. Turn it on, add a photo and words, then Save." /></h2>
               <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
@@ -575,7 +587,7 @@ export default function AdminPage() {
           {/* Categories */}
           <div className="rounded-2xl bg-white p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-htz-navy">Categories</h2>
+              <h2 className="font-display text-lg font-bold text-htz-navy">Categories<InfoButton text="The groups toys are sorted into, like Fidgets. They show as links in the shop menu. Each toy belongs to one category." /></h2>
               <button
                 type="button"
                 onClick={addCategory}
@@ -620,7 +632,7 @@ export default function AdminPage() {
           {/* Colours */}
           <div className="rounded-2xl bg-white p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-htz-navy">Available Colours</h2>
+              <h2 className="font-display text-lg font-bold text-htz-navy">Available Colours<InfoButton text="The colours customers can pick from, for toys that have ‘customer picks a colour’ turned on." /></h2>
               <button
                 type="button"
                 onClick={addColor}
@@ -657,7 +669,7 @@ export default function AdminPage() {
           {/* Sizes & printer limits */}
           <div className="rounded-2xl bg-white p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-htz-navy">Sizes &amp; Printer Limits</h2>
+              <h2 className="font-display text-lg font-bold text-htz-navy">Sizes &amp; Printer Limits<InfoButton text="Size choices customers see, and the biggest size the printer can make. File printing uses this to check uploaded files fit." /></h2>
               <button
                 type="button"
                 onClick={addSizeOption}
@@ -723,6 +735,7 @@ export default function AdminPage() {
             <div>
               <h2 className="font-display text-xl font-bold text-htz-navy">
                 Products <span className="text-sm font-normal text-htz-navy/60">({products.length})</span>
+                <InfoButton text="Every toy in the shop. Tap one to change its name, price, photos, stock or badge. Hidden toys don't show in the shop. Press Save Changes when you're done." />
               </h2>
               <p className="text-sm text-htz-navy/60">
                 Tap a product to edit it. ↑ ↓ change the order they appear in the shop.
@@ -1044,7 +1057,7 @@ export default function AdminPage() {
 
         {/* Change password */}
         <div className="mt-6 rounded-2xl bg-white p-5 shadow-sm">
-          <h2 className="font-display text-lg font-bold text-htz-navy">Change Admin Password</h2>
+          <h2 className="font-display text-lg font-bold text-htz-navy">Change Admin Password<InfoButton text="Changes the password for this admin panel. Pick something only you and your parents know." /></h2>
           <form onSubmit={handleChangePassword} className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <label className="flex flex-col gap-1">
               <span className="text-sm font-semibold text-htz-navy">Current Password</span>
@@ -1098,7 +1111,7 @@ export default function AdminPage() {
           <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
           <button
             type="button"
-            onClick={handleSave}
+            onClick={() => handleSave()}
             disabled={saveState === "saving"}
             className="rounded-full bg-htz-lime px-6 py-2 font-display font-bold text-htz-navy shadow transition-transform hover:scale-[1.02] active:scale-95 disabled:opacity-50"
           >

@@ -10,6 +10,7 @@ import {
   type SocialNetwork,
 } from "@/lib/product-types";
 import ImageDropzone from "./ImageDropzone";
+import InfoButton from "@/components/InfoButton";
 
 const cardClass = "rounded-2xl bg-white p-5 shadow-sm";
 const inputClass =
@@ -35,7 +36,7 @@ export function HeroPhotoSection({
 }) {
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">Homepage Photo</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">Homepage Photo<InfoButton text="The big photo at the top of the homepage. Use a bright, clear photo of your toys." /></h2>
       <p className="mb-3 mt-1 text-sm text-htz-navy/60">
         The big picture at the top of the shop. Use your best product photo – a square photo works
         best. Leave empty to show the spinning 🌀.
@@ -83,7 +84,7 @@ export function ReviewsModerator({ products }: { products: { id: string; name: s
 
   return (
     <div className={`${cardClass} mt-6`}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">Customer Reviews</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">Customer Reviews<InfoButton text="Every review customers have written. Delete any that are rude or fake. Deleting can't be undone." /></h2>
       <p className="mb-3 mt-1 text-sm text-htz-navy/60">
         Customers post reviews on the homepage and they appear straight away. Deleting one removes
         it from the shop immediately (no need to Save Changes).
@@ -145,7 +146,7 @@ export function FaqEditor({
   return (
     <div className={cardClass}>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-lg font-bold text-htz-navy">FAQ</h2>
+        <h2 className="font-display text-lg font-bold text-htz-navy">FAQ<InfoButton text="Questions and answers shown on the homepage and Help page. Add ones customers ask a lot." /></h2>
         <button
           type="button"
           onClick={() => onChange([...faqs, { question: "", answer: "" }])}
@@ -228,7 +229,7 @@ export function SocialLinksEditor({
 }) {
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">Social Media Links</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">Social Media Links<InfoButton text="Links to your YouTube and other accounts. They show as buttons on the website. Leave blank to hide one." /></h2>
       <p className="mb-3 mt-1 text-sm text-htz-navy/60">
         Paste the full link to each profile. Icons appear in the footer for the ones you fill in,
         and Google uses them to connect HugosToyz across the web.
@@ -283,7 +284,7 @@ export function HomeTextEditor({
 
   return (
     <div className={cardClass}>
-      <h2 className="font-display text-lg font-bold text-htz-navy">Homepage Text</h2>
+      <h2 className="font-display text-lg font-bold text-htz-navy">Homepage Text<InfoButton text="The big words at the top of the homepage and the About section further down." /></h2>
       <p className="mb-3 mt-1 text-sm text-htz-navy/60">
         The big headline at the top of the shop, plus the About section. The highlighted word shows
         in pink after the headline.
